@@ -1,0 +1,18 @@
+{
+  "id":"./",
+  "name":"雪线突围 · 火种信使",
+  "short_name":"雪线突围",
+  "lang":"zh-Hans",
+  "start_url":"./",
+  "scope":"./",
+  "orientation":"landscape",
+  "display":"fullscreen",
+  "display_override":["fullscreen","standalone"],
+  "theme_color":"#07172c",
+  "background_color":"#07172c",
+  "categories":["games"],
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
