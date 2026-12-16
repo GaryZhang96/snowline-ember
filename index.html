@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="在雪崩追上之前，带上空间密钥，跃上撤离列车，打开封锁山口的闸门。六关单人单板滑雪冒险。">
 <title>雪线突围 · 火种信使</title>
+<link rel="preload" as="image" href="a/cover-83a0bb04d6a3.webp" fetchpriority="high">
+<link rel="preload" as="script" href="engine-2b2c9ddac3e6.js" fetchpriority="high">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -17,6 +19,11 @@ window.addEventListener('load',async()=>{
   if(!('serviceWorker'in navigator)||location.protocol==='file:'||!isSecureContext||window.EmberDevice)return;
   try{
     if(!await window.snowlineReady)return;
+    // An early tap is still streaming the mix. Avoid requesting those stems
+    // a second time from the installer before the HTTP cache contains them.
+    if(window.emberBoot.samplesReady)await Promise.race([
+      window.emberBoot.samplesReady,new Promise(resolve=>setTimeout(resolve,8000))
+    ]);
     const mobile=window.emberBoot.handset;
     await navigator.serviceWorker.register('./sw.js?tier='+(mobile?'pocket':'full'),{scope:'./'});
   }catch{}
@@ -103,6 +110,9 @@ body:is([data-mode=intro],[data-mode=arm],[data-mode=finish]) #skip{display:flex
 #stage{font:italic 950 1.45em/1 Arial;color:#ffad79}
 #goal{display:block;font-size:.976em;margin-top:.52em;font-weight:700;letter-spacing:.035em}
 #progress{position:absolute;top:.44em;width:clamp(155px,26vw,500px);left:50%;transform:translateX(-50%);text-align:center}
+#progress:has(.frameRate) #left{display:inline-block}
+.frameRate{font:700 .9em/1 Arial;color:var(--ice);white-space:pre}
+.frameHistory:not(:empty){margin-top:1em;font-size:.92em;color:var(--ice)}
 #railTrack{position:relative;height:.25em;margin:0 1.2em;background:#0b213677;box-shadow:0 1px 4px #07182c70}
 #frac{will-change:transform;position:absolute;left:0;top:0;height:100%;width:100%;transform-origin:left;background:var(--ice)}
 #frac{background:#ff7432}
@@ -114,6 +124,8 @@ body:is([data-mode=intro],[data-mode=arm],[data-mode=finish]) #skip{display:flex
 .speed b{font:italic 950 3.4em/.9 Arial;letter-spacing:-.06em;margin-right:.12em}
 #battery{position:fixed;top:0;left:0;width:1em;height:1em;font-size:clamp(46px,8.2vh,80px);color:#86f1ff;pointer-events:none;will-change:transform;opacity:.81;transition:opacity .14s}
 #battery svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#battery .dialArc{position:absolute;left:-31.25%;top:-31.25%;width:162.5%;height:162.5%;pointer-events:none}
+.directionMarker{position:absolute;pointer-events:none;will-change:opacity}
 #battery svg circle{stroke-linecap:butt}
 #fuel{stroke:currentColor}
 #battery>div{position:absolute;left:0;right:0;top:44%;display:flex;gap:.026em;justify-content:center;align-items:baseline;color:white;line-height:1;font-family:Arial,sans-serif}
@@ -178,7 +190,7 @@ kbd{font:700 .94em Arial,'Microsoft YaHei UI';padding:.21em .5em;background:#081
 body.auto #touchButtons,body.auto #thumb{opacity:0;visibility:hidden}
 body.auto #prompt{top:13.5%}
 body.auto #hints{opacity:0}
-body.presenting :is(#hud,#overlay,#captions,#failed,#skip){opacity:0;pointer-events:none;visibility:hidden}
+body.presenting :is(#hud,#overlay,.directionMarker,#captions,#failed,#skip){opacity:0;pointer-events:none;visibility:hidden}
 body.directed #hud{opacity:0;pointer-events:none}
 body.directed #hud button{visibility:hidden;pointer-events:none}
 body.directed #grade{background:linear-gradient(0deg,#02070f 0 4.9%,#03122256 5%,transparent 28%,transparent 78%,#03122228 94.9%,#02070f 95% 100%)}
@@ -478,6 +490,7 @@ THE SOFTWARE.
 <div id="rotate" class="full"><i data-i="rotate"></i><strong>请将手机横过来</strong><span>横屏后即可继续</span><button class="secondary" id="rotateFull">横屏全屏</button></div>
 <div id="fatal" class="full" hidden><i data-i="ridge"></i><h2>雪道暂时无法载入</h2><p id="why"></p><button class="primary" onclick="location.reload()">重新加载</button></div>
 </main>
+<script id="renderer-data" type="application/x-snowline" data-mobile="pocket-be6f17365e64.js" data-src="world-4208bb791cf2.js"></script>
 <script>// This tiny script runs with the title artwork, before geometry or WebGL initialization.
 (()=>{
   const $=id=>document.getElementById(id);
@@ -488,6 +501,31 @@ THE SOFTWARE.
     navigator.maxTouchPoints>1&&(!matchMedia('(hover:hover)').matches||navigator.platform==='MacIntel'));
   document.body.dataset.ui=handset?'touch':'pc';
   const q=window.emberBoot={pending:false,ctx:null,ready:false,handset};
+  // Only the hosted package supplies renderer URLs here. Start exactly one renderer,
+  // while the engine is still in flight and before an early tap can queue audio.
+  const data=$('renderer-data')?.dataset;
+  if(data?.src){
+    q.web=true;
+    const src=handset?data.mobile:data.src;
+    if(typeof Worker==='function'&&typeof OffscreenCanvas!=='undefined'&&
+      'transferControlToOffscreen'in $('world')&&typeof createImageBitmap==='function'){
+      try{
+        const worker=new Worker(src,{name:'Snowline · 3D'});
+        q.takeWorker=url=>{
+          q.takeWorker=null;
+          if(src===url)return worker;
+          worker.terminate();
+        };
+        worker.onerror=e=>{
+          e.preventDefault();worker.terminate();
+          q.takeWorker=()=>{throw Error('Renderer worker unavailable')};
+        };
+      }catch(e){q.takeWorker=()=>{throw e}}
+    }else{
+      const tag=document.createElement('link');
+      tag.rel='preload';tag.as='script';tag.href=src;document.head.appendChild(tag);
+    }
+  }
   q.progress=n=>{
     document.documentElement.style.setProperty('--progress',String(n));
     $('percent').textContent=Math.round(100*n)+'%';
@@ -520,10 +558,10 @@ THE SOFTWARE.
   performance.mark('title-shell');
 })();
 </script>
-<script id="renderer-data" type="application/x-snowline" data-mobile="pocket-a1f37afe6f54.js" data-src="world-54796f113482.js"></script><script defer src="engine-f155e1b6abc6.js" onerror="emberBoot.error('无法读取引擎，请检查网络或离线包。')"></script>
+<script defer src="engine-2b2c9ddac3e6.js" onerror="emberBoot.error('无法读取引擎，请检查网络或离线包。')"></script>
 </body>
 </html>
-<!-- Snowline Ember 2.2.0
+<!-- Snowline Ember 2.2.1
 The MIT License
 
 Copyright © 2010-2026 three.js authors
