@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="在雪崩追上之前，带上空间密钥，跃上撤离列车，打开封锁山口的闸门。六关单人单板滑雪冒险。">
-<title>雪线突围 · 火种信使</title>
+<meta name="description" content="林夏在末班撤离列车上。带上零号火种密钥，抢在列车撞上 04 号界门前开闸。六关单人单板滑雪冒险。">
+<title>雪线突围 · 零号火种</title>
 <link rel="preload" as="image" href="a/cover-83a0bb04d6a3.webp" fetchpriority="high">
-<link rel="preload" as="script" href="engine-6e27d43e0ca2.js" fetchpriority="high">
+<link rel="preload" as="script" href="engine-562950b8ecca.js" fetchpriority="high">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -304,6 +304,31 @@ body.auto #toast{top:67%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* Minimal overlays are clocked with the shot. All inputs pass through. */
+.broadcast{pointer-events:none;position:absolute;inset:0;overflow:hidden;color:#eefaff;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--lx:max(4.3vw,env(safe-area-inset-left,0px));--rx:clamp(11px,1.77vh,23px);font-size:var(--rx)}
+.broadcast [hidden],.presenting .broadcast,.launching .broadcast{display:none!important}
+#lockZero{position:absolute;top:max(10.8vh,var(--safe-t,0px));left:var(--lx);text-shadow:0 1px 5px #000,0 0 8px #001926;color:#c9fbff}
+.feedTag i{display:inline-block;background:#ff6637;width:.48em;height:.48em;box-shadow:0 0 .74em #ff541f;margin-right:.32em}
+#lockZero{border-left:.25em solid #ff753e;background:linear-gradient(90deg,#03131fd9,transparent);padding:.35em 2.7em .46em .8em}
+#lockZero[data-source="2"]{border-color:#7cecff}
+#lockZero[data-source="2"] .feedTag i{background:#7deeff;box-shadow:0 0 .75em #6df9ff}
+.feedTag{letter-spacing:.047em;display:flex;align-items:center;gap:.28em;white-space:nowrap}
+#lockMsg{font-size:1.36em;letter-spacing:.078em;line-height:1.42;color:#fff;font-weight:850}
+#nextZero{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 12vh 7.8vw;background:linear-gradient(0deg,#010915ed,transparent 44%),linear-gradient(60deg,#050e1c98,transparent 57%);color:white}
+#nextZero:after{content:'';position:absolute;inset:0;background:#020810;opacity:var(--blinkOut,0)}
+.endStamp{position:relative;text-shadow:0 2px 8px #021020a0;font-size:clamp(28px,7.4vh,102px)}
+.endStamp strong{font-weight:1000;letter-spacing:.155em;line-height:1.16;display:block}
+.endStamp small{font:700 .244em/1.1 Arial,sans-serif;letter-spacing:.21em;display:block;margin-top:.75em;text-transform:uppercase;color:#ffbf8e}
+.endStripe{height:.064em;background:#ff6730;width:1.01em;margin-bottom:.3em}
+.fast #nextZero{justify-content:flex-end;text-align:right;padding-right:7.2vw;background:linear-gradient(0deg,#000a19ee,transparent 42%),linear-gradient(-60deg,#160b02b8,transparent 52%)}
+.fast .endStamp{transform:skewX(-10deg)}.fast .endStripe{margin-left:auto;width:2.8em}
+.fast .endStamp strong{letter-spacing:.058em}
+body.frozen :is(#actions,#captions){display:none!important}
+body[data-mode=intro] #captions,body[data-mode=finish] #captions{font-size:clamp(15px,3.24vh,38px);letter-spacing:.045em;line-height:1.4;max-width:89vw;bottom:8.44vh;padding:.22em 1.15em;background:linear-gradient(90deg,transparent,#030b187d 20%,#030b187d 80%,transparent);text-shadow:0 1px 4px #000,0 2px 10px #01050e}
+body[data-mode=intro] #speech::before,body[data-mode=finish] #speech::before{content:attr(data-speaker);font-size:.8em;color:#adefff;margin-right:.82em;letter-spacing:.045em}
+body[data-mode=intro] #speech[data-speaker="林凛"]::before{color:#ffc290}
+@media(max-width:660px),(max-height:335px){.broadcast{--rx:clamp(9px,1.65vw,11px)}}
 </style>
 </head>
 <body data-mode="home" data-ui="pc">
@@ -333,7 +358,7 @@ body.auto #toast{top:67%}
 <section id="home" class="full screen">
   <div id="art" class="full"></div><div class="shade full"></div>
   <div class="safe">
-    <div class="brand"><i data-i="ridge"></i><span>SNOWLINE</span><em></em><b>07</b></div>
+    <div class="brand"><i data-i="ridge"></i><span>SNOWLINE</span><em></em><b>07</b><em></em><b id="edition"></b></div>
     <nav class="topButtons">
       <button id="audio" aria-label="声音"><i data-i="audio"></i></button>
       <button id="full" aria-label="全屏"><i data-i="size"></i></button>
@@ -360,14 +385,14 @@ body.auto #toast{top:67%}
   </g>
 </svg>
 </h1>
-      <div class="subtitle"><u></u>火种信使<u></u></div>
-      <p id="hook">山口已封锁。把密钥送上列车，打开闸门。</p>
+      <div class="subtitle"><u></u>零号火种<u></u></div>
+      <p id="hook">妹妹还在车上。带上零号火种，打开 04 号界门。</p>
       <div class="menuRow">
         <button id="start" class="primary"><span id="startLabel">开始突围</span><i data-i="arrow"></i></button>
         <button id="map" class="secondary"><i data-i="list"></i>关卡选择</button>
       </div>
     </div>
-    <div class="homeFoot"><span id="where">01</span><span class="dim"> / 06</span><em></em><span id="origin">极地科考站</span><div class="loader" id="loader"><span id="loadText">正在准备雪道</span><span id="percent">0%</span><div id="loadbar"></div></div></div>
+    <div class="homeFoot"><span id="where">01</span><span class="dim"> / 06</span><em></em><span id="origin">07 号科考站</span><div class="loader" id="loader"><span id="loadText">正在准备雪道</span><span id="percent">0%</span><div id="loadbar"></div></div></div>
   </div>
 </section>
 <canvas id="overlay" class="full" aria-hidden="true"></canvas>
@@ -412,9 +437,9 @@ body.auto #toast{top:67%}
   <div class="safe">
     <div class="brand"><i data-i="ridge"></i><span>SNOWLINE</span><em></em><b>07</b></div>
     <div class="homeText">
-      <div class="kicker"><i data-i="core"></i> 密钥已接入　/　06</div>
-      <h2>火种送达</h2>
-      <p id="completed">山口已开放，撤离列车已通过。</p>
+      <div class="kicker"><i data-i="core"></i> 密钥已接入　/　04 号界门</div>
+      <h2>列车已出山</h2>
+      <p id="completed">04 号界门已开启，末班列车已通过。</p>
       <div id="stats"></div>
       <div class="menuRow"><button class="primary" id="again">重新出发<i data-i="arrow"></i></button><button class="secondary" id="endingHome">返回首页</button></div>
     </div>
@@ -446,9 +471,10 @@ body.auto #toast{top:67%}
   <section id="creditsPanel" class="panel wide" hidden>
     <div class="panelTitle"><h2>制作与鸣谢</h2><button aria-label="返回设置" class="iconButton close"><i data-i="close"></i></button></div>
     <div class="licenses">
-      <h3>雪线突围 · 火种信使　2.2</h3>
-      <p>基于《雪线突围》1.5 开发。菜单封面由 OpenAI ImageGen 生成。过场由游戏引擎实时绘制。中文语音采用 Qwen3-TTS CustomVoice 在本地合成。机械声按场景实时混音，配乐由 Web Audio 实时演奏。</p>
+      <h3>雪线突围 · 零号火种　2.3</h3>
+      <p>基于《雪线突围》开发。过场由游戏引擎实时绘制。机械声按场景混音，配乐由 Web Audio 实时演奏。</p>
       <h3>单板滑雪动作</h3>
+      <p>封面由 OpenAI ImageGen 制作。林凛、老站长的中文对白使用 Qwen3-TTS 本地合成。</p>
       <p>Jinglun Yu (2026). raw data(supplemental file 3) · S1C2<br>https://doi.org/10.6084/m9.figshare.31240120.v1<br>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/</p>
       <p>本作进行了分段、镜像、骨架重定向、时间调整、低通滤波和量化。原作者未为本作背书。</p>
       <p>The data used in this project was obtained from mocap.cs.cmu.edu.<br>The database was created with funding from NSF EIA-0196217.</p>
@@ -490,7 +516,7 @@ THE SOFTWARE.
 <div id="rotate" class="full"><i data-i="rotate"></i><strong>请将手机横过来</strong><span>横屏后即可继续</span><button class="secondary" id="rotateFull">横屏全屏</button></div>
 <div id="fatal" class="full" hidden><i data-i="ridge"></i><h2>雪道暂时无法载入</h2><p id="why"></p><button class="primary" onclick="location.reload()">重新加载</button></div>
 </main>
-<script id="renderer-data" type="application/x-snowline" data-mobile="pocket-47eb27fb4fc5.js" data-src="world-8c928cb91607.js"></script>
+<script id="renderer-data" type="application/x-snowline" data-mobile="pocket-6b17e7288fd2.js" data-src="world-4de53f8bbfbe.js"></script>
 <script>// This tiny script runs with the title artwork, before geometry or WebGL initialization.
 (()=>{
   const $=id=>document.getElementById(id);
@@ -558,10 +584,10 @@ THE SOFTWARE.
   performance.mark('title-shell');
 })();
 </script>
-<script defer src="engine-6e27d43e0ca2.js" onerror="emberBoot.error('无法读取引擎，请检查网络或离线包。')"></script>
+<script defer src="engine-562950b8ecca.js" onerror="emberBoot.error('无法读取引擎，请检查网络或离线包。')"></script>
 </body>
 </html>
-<!-- Snowline Ember 2.2.2
+<!-- Snowline Ember 2.3.0
 The MIT License
 
 Copyright © 2010-2026 three.js authors

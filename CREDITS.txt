@@ -1,4 +1,4 @@
-雪线突围 · 火种信使  2.2.2
+雪线突围 · 零号火种  2.3.0
 
 单板动作  Jinglun Yu (2026). raw data(supplemental file 3), S1C2.
 
@@ -14,7 +14,7 @@ The database was created with funding from NSF EIA-0196217.
 
 菜单封面  OpenAI ImageGen。选关画面取自游戏，过场由游戏引擎实时渲染。
 
-中文语音  Qwen3-TTS CustomVoice · Serena 本地合成。生成模型另行提供。https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+中文语音  Qwen3-TTS CustomVoice · Serena / Uncle_Fu 本地合成。生成模型另行提供。https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
 
 场景与音效  CC0  https://creativecommons.org/publicdomain/zero/1.0/
 
