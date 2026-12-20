@@ -1,0 +1,83 @@
+雪线突围 · 零号火种  2.3.0
+
+单板动作  Jinglun Yu (2026). raw data(supplemental file 3), S1C2.
+
+https://doi.org/10.6084/m9.figshare.31240120.v1
+
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+动作经分段、镜像、重定向、时间调整、滤波和量化。原作者未为游戏背书。
+
+The data used in this project was obtained from mocap.cs.cmu.edu.
+
+The database was created with funding from NSF EIA-0196217.
+
+菜单封面  OpenAI ImageGen。选关画面取自游戏，过场由游戏引擎实时渲染。
+
+中文语音  Qwen3-TTS CustomVoice · Serena / Uncle_Fu 本地合成。生成模型另行提供。https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+
+场景与音效  CC0  https://creativecommons.org/publicdomain/zero/1.0/
+
+LowPoly Models by @Quaternius
+https://www.patreon.com/quaternius
+
+License: CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+| [Portable Generator](https://polyhaven.com/a/portable_generator) | 可分离式货架上的发电机组 |
+
+| [Industrial Plastic Container](https://polyhaven.com/a/industrial_pastic_container) | 箱体、救援载荷 |
+
+| [Barrel 03](https://polyhaven.com/a/barrel_03) | 立桶、滚落物 |
+
+| [Concrete Road Barrier](https://polyhaven.com/a/concrete_road_barrier) | 混凝土路障 |
+
+| [Rock Face 01](https://polyhaven.com/a/rock_face_01) | 雪道侧壁和岩体 |
+
+| [Snow 03](https://polyhaven.com/a/snow_03) | 雪面色彩与法线 |
+
+| [Lago d'Isola](https://polyhaven.com/a/lago_disola) | 金属和玻璃的环境反射 |
+
+| 板底细颗粒滑动 | [Snowboard Slide Loop Mono 01 · Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/612665/) | 612665.mp3 |
+
+| 单板滑行底声 | [Snowboard Slide Loop Mono 02 · Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/612664/) | glide.mp3 |
+
+| 冰壳、切雪和落地 | [Snowboard Slide Loop Mono 03 · Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/612663/) | 612663.mp3 |
+
+| 动态掠过层 | [Whoosh Passby Train SciFi Long Stereo · Nox_Sound](https://freesound.org/people/Nox_Sound/sounds/623013/) | 623013.mp3 |
+
+| 列车通过 | [Passenger train high speed pass · C-V](https://freesound.org/people/C-V/sounds/752165/) | 752165.mp3 |
+
+| 金属脱落、滑轨接触和撞击 | [Scrap metal dropping / crashing · SamsterBirdies](https://freesound.org/people/SamsterBirdies/sounds/587443/) | 587443.mp3 |
+
+| 重型残骸坠落 | [Big falling debris (crash) · xkeril](https://freesound.org/people/xkeril/sounds/703247/) | 703247.mp3 |
+
+| 碎屑散落 | [Fall debris (crash) · xkeril](https://freesound.org/people/xkeril/sounds/703248/) | 703248.mp3 |
+
+| 起跳、压雪、落地的瞬态细节 | [Walking on snow sound · IgnasD](https://opengameart.org/content/walking-on-snow-sound) | SnowWalk/SnowWalk.ogg、SnowWalk/SnowWalk2.ogg |
+
+Three.js r185
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

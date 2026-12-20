@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07172d">
+<meta name="description" content="拖动摇杆转向，蓄力跳过断桥，追上穿过峡谷的列车。在电脑上试滑，或扫码在手机上竖屏游玩。">
+<title>雪线突围 · 零号火种 | 竖屏试玩</title>
+<link rel="icon" href="game/icon-192.png">
+<script>
+if(matchMedia('(max-width: 720px), (pointer:coarse) and (max-width: 1100px)').matches || navigator.userAgentData?.mobile || /iPhone|Android|iPod/i.test(navigator.userAgent)){
+  location.replace('./game/'+location.search+location.hash)
+}
+</script>
+<link rel="stylesheet" href="preview-dbe4bbf73f17.css">
+</head>
+<body style="--scene:url('game/a/cover-83a0bb04d6a3.webp')">
+<div class="range" aria-hidden="true"></div>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="ridge" viewBox="0 0 64 28"><path fill="currentColor" d="M0 26 19 1h7L7 26zm14 0L33 1h7L21 26zm15 0L43 8l13 18H47l-5-7-5 7zm21-18h6l8 10h-7z"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><path d="m10 14 4-4m-5 0 3.5-3.5a4.3 4.3 0 0 1 6 6L15 16m0-2-3.5 3.5a4.3 4.3 0 0 1-6-6L9 8" transform="translate(-2.4 -2.4) scale(1.2)"/></symbol>
+<symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Z M9 3v15M15 6v15"/></symbol>
+</svg>
+<header><div class="brand"><svg><use href="#ridge"/></svg>SNOWLINE</div><div class="edition"><b></b>竖屏体验版</div></header>
+<main>
+  <section class="invite">
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 111" aria-label="雪线突围">
+  <defs>
+    <linearGradient id="frost" x1="0" y1="0" x2="0.27" y2="1"><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#dcf0fa"/></linearGradient>
+  </defs>
+  <g transform="translate(24 4) skewX(-11)" fill="url(#frost)">
+    <path d="M9 1H92V11H57V16H99V42H85V26H57V53H43V26H15V42H1V16H43V11H9Z M19 30H39V39H19Z M61 30H81V39H61Z M18 43H39V52H18Z M61 43H82V52H61Z M7 56H94V101H78V97H5V86H78V81H11V71H78V66H7Z"/>
+    <g transform="translate(109)">
+      <path d="M17 0H33L18 25L26 24L30 17H44L20 55L38 52V64L0 70L1 58L17 36L1 39V27Z M0 80L38 71V84L0 95Z"/>
+      <path d="M40 22L59 19L58 0H73L74 17L100 13V26L75 30L76 39L102 34V47L78 51L81 61L91 50L103 56L86 73Q89 83 94 83L97 70L108 77Q105 111 88 99L75 84Q64 95 45 102L37 90Q53 83 69 71L64 54L40 58V45L61 41L60 32L40 35Z M78 1H92L100 10L85 12Z"/>
+    </g>
+    <g transform="translate(222)">
+      <path d="M36 0H54L59 8H98V32H84V20H16V32H2V8H41Z M29 23H46Q40 44 7 50L1 39Q23 35 29 23Z M55 25L68 21L100 38L91 50L77 42L74 47H62L66 36Z M41 44H58L57 51H99V64H63Q73 83 103 88L95 102Q60 94 49 73Q40 92 5 102L-2 89Q29 82 36 64H1V51H40Z"/>
+    </g>
+    <g transform="translate(333)">
+      <path fill-rule="evenodd" d="M1 2H101V101H86V97H16V101H1Z M16 14V85H86V14Z"/>
+      <path d="M21 22H45V17H58V22H80V32H58V36H77V46H58V50H82V70L76 77H63V67H69V60H58V82H45V60H19V50H45V46H24V36H45V32H21Z"/>
+    </g>
+  </g>
+</svg>
+</h1>
+    <div class="sub"><i></i>零号火种<i></i></div>
+    <p class="story">穿过冰洞，追上列车，在撞上界门前开闸。</p>
+    <div class="scan">
+      <a class="qr" href="scan.svg" target="_blank" aria-label="放大二维码"><img src="scan.svg" alt="手机竖屏试玩二维码"></a>
+      <div class="share">
+        <h2>扫码在手机上玩</h2>
+        <p>竖屏全屏体验 · 无需下载</p>
+        <button id="copy"><svg><use href="#copy-icon"/></svg><span>复制试玩链接</span></button>
+        <input id="link" value="https://garyzhang96.github.io/snowline-ember/mobile/game/" aria-label="试玩链接" readonly hidden>
+      </div>
+    </div>
+    <div class="keys">
+      <div><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><circle cx="18" cy="18" r="5" fill="currentColor"/><path d="M2 18h5m22 0h5M18 2v5m0 22v5"/></svg><span>拖动摇杆</span></div>
+      <div><svg viewBox="0 0 36 36"><path d="m8 18 10-10 10 10m-10-9v16M9 30h18"/></svg><span>蓄力松手跳</span></div>
+      <div><svg viewBox="0 0 36 36"><path d="M20 3 8 20h9l-2 13 13-19h-9Z"/></svg><span>按住加速</span></div>
+    </div>
+  </section>
+  <section class="device" aria-label="竖屏游戏">
+    <div class="phone">
+      <div class="frame">
+        <iframe title="雪线突围 · 竖屏试玩" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+      </div>
+      <i class="camera" aria-hidden="true"></i>
+    </div>
+  </section>
+  <div class="pad">
+    <button id="launch" disabled><svg><use href="#play-icon"/></svg><span>正在载入</span></button>
+    <button id="levels" disabled><svg><use href="#map-icon"/></svg>关卡选择</button>
+  </div>
+</main>
+<div class="feedback" role="status"></div>
+<script src="preview-0d43a4998c91.js"></script>
+</body>
+</html>
